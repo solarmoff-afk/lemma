@@ -1,0 +1,41 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/*",
+    "examples/*",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.80"
+
+[workspace.dependencies]
+lemma-window = { path = "crates/lemma-window" }
+lemma-core = { path = "crates/lemma-core" }
+lemma-macro = { path = "crates/lemma-macro" }
+
+bytemuck = { version = "1.21", features = ["derive"] }
+glam = "0.29"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+pollster = "0.4"
+proc-macro2 = "1.0"
+quote = "1.0"
+raw-window-handle = "0.6"
+syn = "2.0"
+thiserror = "2.0"
+tobj = "4.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+wgpu = "24"
+winit = "0.30"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
